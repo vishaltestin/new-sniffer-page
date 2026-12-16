@@ -57,6 +57,35 @@
     }
   });
 
+  /* ---------------- Matching-fund tooltip ("?") ---------------- */
+  var tooltipModal = document.getElementById("tooltipModal");
+  if (tooltipModal) {
+    document.querySelectorAll("[data-open-tooltip]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        tooltipModal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+    document.querySelectorAll("[data-close-tooltip]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        tooltipModal.classList.remove("is-open");
+        document.body.style.overflow = "";
+      });
+    });
+    tooltipModal.addEventListener("click", function (e) {
+      if (e.target === tooltipModal) {
+        tooltipModal.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && tooltipModal.classList.contains("is-open")) {
+        tooltipModal.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
   /* ---------------- Validators ---------------- */
   var isValidEmail = function (email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -261,6 +290,8 @@
 
   /* ---------------- Hero inline amount picker ---------------- */
   var heroGrid = document.getElementById("heroAmountGrid");
+  /* The hero amount card was removed from the page — only wire this up if it exists */
+  if (heroGrid) {
   var heroRadios = heroGrid.querySelectorAll('input[name="heroamount"]');
   var heroOtherWrap = document.getElementById("heroOtherWrap");
   var heroOtherInput = document.getElementById("heroOtherAmount");
@@ -314,6 +345,7 @@
       }
     });
   });
+  }
 
   /* ---------------- Step 2 nav + validation ---------------- */
   document.getElementById("step2Back").addEventListener("click", function () {
@@ -543,8 +575,8 @@
     trigger.addEventListener("click", function () {
       setFaqPanel(item, !item.classList.contains("is-open"));
     });
-    /* open by default */
-    setFaqPanel(item, true);
+    /* collapsed by default — click to expand */
+    setFaqPanel(item, false);
   });
 
   window.addEventListener("resize", function () {
@@ -603,8 +635,9 @@
   onScroll();
 
   /* ==================================================================
-     Collective impact — rotating image + caption pairs
-     (reuses images already in the project — no new assets)
+     Collective impact — image + caption pairs swap only when a stat
+     pill is clicked (no auto-rotation); the active pill shows its
+     colour, the other two stay white.
   ================================================================== */
   var collectiveMedia = document.getElementById("collectiveMedia");
   var captionEl = document.getElementById("collectiveCaption");
@@ -632,18 +665,24 @@
     pre.src = slide.img;
   });
 
-  var captionIndex = 0;
-  if (collectiveMedia && captionEl && collectiveImg) {
-    setInterval(function () {
-      collectiveMedia.classList.add("is-fading");
-      setTimeout(function () {
-        captionIndex = (captionIndex + 1) % impactSlides.length;
-        collectiveImg.src = impactSlides[captionIndex].img;
-        captionEl.textContent = impactSlides[captionIndex].caption;
-        collectiveMedia.classList.remove("is-fading");
-      }, 400);
-    }, 5000);
+  var statPills = document.querySelectorAll(".stat-pill");
+  function showImpact(index) {
+    if (!collectiveMedia || !captionEl || !collectiveImg || !impactSlides[index]) return;
+    statPills.forEach(function (pill, i) {
+      pill.classList.toggle("is-active", i === index);
+    });
+    collectiveMedia.classList.add("is-fading");
+    setTimeout(function () {
+      collectiveImg.src = impactSlides[index].img;
+      captionEl.textContent = impactSlides[index].caption;
+      collectiveMedia.classList.remove("is-fading");
+    }, 400);
   }
+  statPills.forEach(function (pill, index) {
+    pill.addEventListener("click", function () {
+      showImpact(index);
+    });
+  });
 
   /* ==================================================================
      Slick sliders
@@ -672,7 +711,6 @@
     }
 
     makeSlider("#makesCarousel", "#makesPrev", "#makesNext", "#makesDots", true);
-    makeSlider("#beyondCarousel", "#beyondPrev", "#beyondNext", "#beyondDots", false);
 
     if ($("#breedSlider").length) {
       $("#breedSlider").slick({

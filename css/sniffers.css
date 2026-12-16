@@ -12,8 +12,7 @@
 
 /* ---------- Header: sticky + logo sizing ---------- */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
   max-height: none;
   padding-top: 12px;
@@ -67,17 +66,19 @@
   max-width: max-content;
 }
 .sniffer-hero__copy {
-  /* fit-content keeps the sub-line centred exactly under the headline */
+  /* fit-content keeps the sub-line centred exactly under the headline;
+     the cap forces the big centred headline to wrap like the design mock */
   width: fit-content;
-  max-width: 100%;
+  max-width: min(560px, 100%);
 }
 .sniffer-hero h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-  line-height: 1.08;
+  font-size: clamp(2.3rem, 4.8vw, 3.9rem);
+  line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: 0.01em;
+  text-align: center;
   margin: 0 0 16px;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
@@ -238,9 +239,9 @@
   background: var(--page-cream);
   padding: clamp(20px, 3vw, 40px) clamp(18px, 4vw, 56px) clamp(48px, 7vw, 88px);
 }
-.beyond-sub {
+.section-head p.beyond-sub {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 500;
   color: #000;
   margin: 0 0 14px !important;
@@ -272,6 +273,24 @@
 }
 .accordion-panel__inner--text .panel-text strong {
   color: var(--ink);
+}
+/* accordion panels reveal the image + yellow card (former carousel slides) */
+.accordion-panel__inner--media {
+  background: transparent;
+  /* override the old repo's fixed "360px 1fr" track so the slide fills the pill */
+  grid-template-columns: 1fr;
+  min-height: 0;
+}
+.accordion-panel .slide-media {
+  min-height: 230px;
+  background: #d9d9d9;
+  overflow: hidden;
+}
+/* the "?" on the yellow match strip needs dark ink, not the default yellow */
+.match-strip .info-trigger {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
 }
 
 .beyond-carousel {
@@ -435,6 +454,9 @@
   padding: 12px 26px;
   text-align: center;
   min-width: 150px;
+  background: var(--white);
+  cursor: pointer;
+  transition: background 0.2s ease;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -450,13 +472,13 @@
   font-weight: 700;
   line-height: 1.3;
 }
-.stat-pill--cream {
+.stat-pill--cream.is-active {
   background: var(--cream);
 }
-.stat-pill--cyan {
+.stat-pill--cyan.is-active {
   background: #8fe6ef;
 }
-.stat-pill--pink {
+.stat-pill--pink.is-active {
   background: #f6a8e4;
 }
 .collective-media {
@@ -566,6 +588,34 @@
 .sticky-strip .btn {
   padding: 10px 22px;
   font-size: 0.85rem;
+}
+/* keep RAISED / TO GO on one line inside the compact mobile bar */
+.sticky-strip .progress-strip__bar {
+  flex: 1;
+  min-width: 0;
+}
+.sticky-strip .progress-labels {
+  font-size: 0.7rem;
+}
+.sticky-strip .progress-labels > div {
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+.sticky-strip .progress-labels strong {
+  font-size: 0.85rem;
+}
+.sticky-strip .progress-labels span {
+  white-space: nowrap;
+}
+/* fixed bottom strip is mobile-only — not needed on desktop;
+   the "?" is also desktop-only-hidden (it breaks the strip line there) */
+@media (min-width: 641px) {
+  .sticky-strip {
+    display: none;
+  }
+  .match-strip .info-trigger {
+    display: none;
+  }
 }
 
 /* ==================================================================
@@ -689,14 +739,15 @@
     max-width: 100%;
   }
   .sniffer-hero__sub {
-    text-align: left;
+    text-align: center;
   }
   .donate-card {
     width: 100%;
     max-width: 440px;
   }
   .beyond-carousel .carousel__slide,
-  .slick-initialized .beyond-carousel .carousel__slide.slick-slide {
+  .slick-initialized .beyond-carousel .carousel__slide.slick-slide,
+  .accordion-panel__inner--media .carousel__slide {
     grid-template-columns: 1fr;
   }
   .breed-card__top {

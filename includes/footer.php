@@ -3,7 +3,7 @@
         <img src="images/wwf_logo.webp" alt="WWF India logo" />
         <div class="footer-content">
             <p class="footer-tagline">
-                Building a future in which humans live in harmony with nature.
+                Working to sustain the natural world for the benefit of people and nature.
             </p>
             <div class="footer-links">
                 <a href="#top">Contact us</a>

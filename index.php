@@ -56,65 +56,13 @@ $remainingText = '₹' . inr_format($remaining);
     <section class="sniffer-hero">
         <div class="sniffer-hero__inner">
             <div class="sniffer-hero__copy">
-                <h1>Not all superheroes wear capes</h1>
+                <h1>Not all<br />superheroes<br />wear capes</h1>
                 <p class="sniffer-hero__sub">
                     Some have four paws<br />
                     and a nose for justice
                 </p>
             </div>
 
-            <!-- Inline donation card -->
-            <div class="donate-card" id="heroDonateCard">
-                <h3>Choose an amount</h3>
-                <p class="donate-card__sub">
-                    Every rupee you give will be matched — doubling your impact for
-                    India's Super Sniffers.
-                </p>
-
-                <div class="amount-grid" id="heroAmountGrid">
-                    <input type="radio" class="amount-radio visually-hidden" id="heroAmount25000"
-                        name="heroamount" value="25000" checked>
-                    <label class="amount-btn" for="heroAmount25000">₹ 25,000</label>
-
-                    <input type="radio" class="amount-radio visually-hidden" id="heroAmount10000"
-                        name="heroamount" value="10000">
-                    <label class="amount-btn" for="heroAmount10000">₹ 10,000</label>
-
-                    <input type="radio" class="amount-radio visually-hidden" id="heroAmount5000"
-                        name="heroamount" value="5000">
-                    <label class="amount-btn" for="heroAmount5000">₹ 5,000</label>
-
-                    <input type="radio" class="amount-radio visually-hidden" id="heroAmount2500"
-                        name="heroamount" value="2500">
-                    <label class="amount-btn" for="heroAmount2500">₹ 2,500</label>
-
-                    <input type="radio" class="amount-radio visually-hidden" id="heroAmountOther"
-                        name="heroamount" value="other">
-                    <label class="amount-btn amount-other" for="heroAmountOther"
-                        style="text-align: center;">₹ Other</label>
-                </div>
-
-                <div class="other-amount-wrap" id="heroOtherWrap">
-                    <div class="field">
-                        <label for="heroOtherAmount">Enter your amount (₹)</label>
-                        <input type="number" id="heroOtherAmount" min="1000" placeholder="e.g. 7500" />
-                    </div>
-                </div>
-
-                <p class="donate-card__note" id="heroDynamicNote">
-                    Your <strong>₹25,000</strong> donation will unlock an additional
-                    <strong>₹25,000</strong> for India's Super Sniffers.
-                </p>
-
-                <button class="btn btn-dark btn-block" id="heroDonateBtn" data-open-donate>
-                    Donate Now
-                </button>
-
-                <p class="donate-card__fine">
-                    Only Indian nationals aged 18 years or above can donate on this
-                    platform.
-                </p>
-            </div>
         </div>
     </section>
 
@@ -123,6 +71,8 @@ $remainingText = '₹' . inr_format($remaining);
         <span class="match-strip__text">
             Every donation made during this campaign will be matched until the matching fund is
             exhausted, doubling your impact for India's Super Sniffers.
+            <span class="info-trigger" data-open-tooltip role="button" tabindex="0"
+                aria-label="How the match works">?</span>
         </span>
     </div>
 
@@ -152,6 +102,8 @@ $remainingText = '₹' . inr_format($remaining);
             <span class="match-strip__text">
                 Every donation made during this campaign will be matched until the matching fund is
                 exhausted, doubling your impact for India's Super Sniffers.
+                <span class="info-trigger" data-open-tooltip role="button" tabindex="0"
+                    aria-label="How the match works">?</span>
             </span>
         </div>
         <div class="progress-strip sticky-strip__progress">
@@ -292,14 +244,23 @@ $remainingText = '₹' . inr_format($remaining);
             <div class="accordion-item">
                 <button class="accordion-trigger">Put extraordinary noses to work <span class="plus"></span></button>
                 <div class="accordion-panel">
-                    <div class="accordion-panel__inner accordion-panel__inner--text">
-                        <div class="panel-text">
-                            <p>From airports and transit hubs to vulnerable wildlife corridors,
-                                Super Sniffers use their remarkable sense of smell to detect
-                                hidden wildlife crime that might otherwise go undetected.</p>
-                            <p><strong>Your support helps WWF-India train, deploy and care for
-                                    specialised canine-handler squads working to protect
-                                    wildlife.</strong></p>
+                    <div class="accordion-panel__inner accordion-panel__inner--media">
+                        <div class="carousel__slide">
+                            <div class="slide-media">
+                                <img class="media-photo" src="images/transit-dog.jpg" loading="lazy"
+                                    alt="Sniffer dog inspecting parcels at a transit hub" width="480" height="260" />
+                            </div>
+                            <div class="beyond-card">
+                                <p>
+                                    From airports and transit hubs to vulnerable wildlife corridors,
+                                    Super Sniffers use their remarkable sense of smell to detect
+                                    hidden wildlife crime that might otherwise go undetected.
+                                </p>
+                                <p><strong>
+                                    Your support helps WWF-India train, deploy and care for
+                                    specialised canine-handler squads working to protect wildlife.
+                                </strong></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -308,14 +269,24 @@ $remainingText = '₹' . inr_format($remaining);
             <div class="accordion-item">
                 <button class="accordion-trigger">Strengthen the teams behind the sniffers <span class="plus"></span></button>
                 <div class="accordion-panel">
-                    <div class="accordion-panel__inner accordion-panel__inner--text">
-                        <div class="panel-text">
-                            <p>Every Super Sniffer works alongside a dedicated handler,
-                                supported by people on the frontline. Their work depends on
-                                the training, equipment and coordination.</p>
-                            <p><strong>Your support helps WWF-India strengthen canine-handler
-                                    teams and equip frontline personnel with the skills and
-                                    resources they need.</strong></p>
+                    <div class="accordion-panel__inner accordion-panel__inner--media">
+                        <div class="carousel__slide">
+                            <div class="slide-media">
+                                <img class="media-photo" src="images/training-dog.jpg" loading="lazy"
+                                    alt="Handler training a detection dog" width="480" height="260" />
+                            </div>
+                            <div class="beyond-card">
+                                <p>
+                                    Every Super Sniffer works alongside a dedicated handler,
+                                    supported by people on the frontline. Their work depends on
+                                    the training, equipment and coordination.
+                                </p>
+                                <p><strong>
+                                    Your support helps WWF-India strengthen canine-handler teams and
+                                    equip frontline personnel with the skills and resources they
+                                    need.
+                                </strong></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -324,14 +295,24 @@ $remainingText = '₹' . inr_format($remaining);
             <div class="accordion-item">
                 <button class="accordion-trigger">Extend protection across species and habitats <span class="plus"></span></button>
                 <div class="accordion-panel">
-                    <div class="accordion-panel__inner accordion-panel__inner--text">
-                        <div class="panel-text">
-                            <p>The work of protecting wildlife goes beyond individual species
-                                and forest boundaries. Super Sniffer teams contribute to our
-                                wider efforts to safeguard vulnerable wildlife and nature
-                                across terrestrial and marine habitats.</p>
-                            <p><strong>Your donation supports efforts to protect vulnerable
-                                    species and the ecosystems they depend on.</strong></p>
+                    <div class="accordion-panel__inner accordion-panel__inner--media">
+                        <div class="carousel__slide">
+                            <div class="slide-media">
+                                <img class="media-photo" src="images/forest-team.jpg" loading="lazy"
+                                    alt="Forest team on patrol with a detection dog" width="480" height="260" />
+                            </div>
+                            <div class="beyond-card">
+                                <p>
+                                    The work of protecting wildlife goes beyond individual species
+                                    and forest boundaries. Super Sniffer teams contribute to our
+                                    wider efforts to safeguard vulnerable wildlife and nature across
+                                    terrestrial and marine habitats.
+                                </p>
+                                <p><strong>
+                                    Your donation supports efforts to protect vulnerable species and
+                                    the ecosystems they depend on.
+                                </strong></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -340,119 +321,31 @@ $remainingText = '₹' . inr_format($remaining);
             <div class="accordion-item">
                 <button class="accordion-trigger">Make every detection count <span class="plus"></span></button>
                 <div class="accordion-panel">
-                    <div class="accordion-panel__inner accordion-panel__inner--text">
-                        <div class="panel-text">
-                            <p>Identifying potential threats is only the beginning.
-                                Scientific research, field assessments and information-sharing
-                                help teams understand emerging risks and guide effective
-                                conservation action.</p>
-                            <p><strong>Your donation supports the knowledge, research and
-                                    coordination that help strengthen wildlife
-                                    protection.</strong></p>
+                    <div class="accordion-panel__inner accordion-panel__inner--media">
+                        <div class="carousel__slide">
+                            <div class="slide-media">
+                                <img class="media-photo" src="images/equipment-dog.jpg" loading="lazy"
+                                    alt="Handler and detection dog checking a crate" width="480" height="260" />
+                            </div>
+                            <div class="beyond-card">
+                                <p>
+                                    Identifying potential threats is only the beginning. Scientific
+                                    research, field assessments and information-sharing help teams
+                                    understand emerging risks and guide effective conservation
+                                    action.
+                                </p>
+                                <p><strong>
+                                    Your donation supports the knowledge, research and coordination
+                                    that help strengthen wildlife protection.
+                                </strong></p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Slides carousel -->
-        <div class="carousel beyond-carousel">
-            <div class="carousel__viewport" id="beyondCarousel">
-
-                <div class="carousel__slide">
-                    <div class="slide-media">
-                        <img class="media-photo" src="images/transit-dog.jpg" loading="eager"
-                            alt="Sniffer dog inspecting parcels at a transit hub" width="480" height="260" />
-                    </div>
-                    <div class="beyond-card">
-                        <p>
-                            From airports and transit hubs to vulnerable wildlife corridors,
-                            Super Sniffers use their remarkable sense of smell to detect
-                            hidden wildlife crime that might otherwise go undetected.
-                        </p>
-                        <p><strong>
-                            Your support helps WWF-India train, deploy and care for
-                            specialised canine-handler squads working to protect wildlife.
-                        </strong></p>
-                    </div>
-                </div>
-
-                <div class="carousel__slide">
-                    <div class="slide-media">
-                        <img class="media-photo" src="images/training-dog.jpg" loading="eager"
-                            alt="Handler training a detection dog" width="480" height="260" />
-                    </div>
-                    <div class="beyond-card">
-                        <p>
-                            Every Super Sniffer works alongside a dedicated handler,
-                            supported by people on the frontline. Their work depends on the
-                            training, equipment and coordination.
-                        </p>
-                        <p><strong>
-                            Your support helps WWF-India strengthen canine-handler teams and
-                            equip frontline personnel with the skills and resources they
-                            need.
-                        </strong></p>
-                    </div>
-                </div>
-
-                <div class="carousel__slide">
-                    <div class="slide-media">
-                        <img class="media-photo" src="images/forest-team.jpg" loading="eager"
-                            alt="Forest team on patrol with a detection dog" width="480" height="260" />
-                    </div>
-                    <div class="beyond-card">
-                        <p>
-                            The work of protecting wildlife goes beyond individual species
-                            and forest boundaries. Super Sniffer teams contribute to our
-                            wider efforts to safeguard vulnerable wildlife and nature across
-                            terrestrial and marine habitats.
-                        </p>
-                        <p><strong>
-                            Your donation supports efforts to protect vulnerable species and
-                            the ecosystems they depend on.
-                        </strong></p>
-                    </div>
-                </div>
-
-                <div class="carousel__slide">
-                    <div class="slide-media">
-                        <img class="media-photo" src="images/equipment-dog.jpg" loading="eager"
-                            alt="Handler and detection dog checking a crate" width="480" height="260" />
-                    </div>
-                    <div class="beyond-card">
-                        <p>
-                            Identifying potential threats is only the beginning. Scientific
-                            research, field assessments and information-sharing help teams
-                            understand emerging risks and guide effective conservation
-                            action.
-                        </p>
-                        <p><strong>
-                            Your donation supports the knowledge, research and coordination
-                            that help strengthen wildlife protection.
-                        </strong></p>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="carousel__controls">
-                <button class="carousel__arrow" id="beyondPrev" aria-label="Previous slide">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
-                        <path d="M60 30H8.83l8.58-8.59a2 2 0 0 0-2.82-2.82l-12 12a2.06 2.06 0 0 0-.59 1.8 2.16 2.16 0 0 0 .55 1l12 12a2 2 0 1 0 2.82-2.82L8.83 34H60a2 2 0 0 0 0-4z"
-                            fill="#000000"></path>
-                    </svg>
-                </button>
-                <div class="carousel__dots" id="beyondDots"></div>
-                <button class="carousel__arrow" id="beyondNext" aria-label="Next slide">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-                        <path d="m506.134 241.843-.018-.019-104.504-104c-7.829-7.791-20.492-7.762-28.285.068-7.792 7.829-7.762 20.492.067 28.284L443.558 236H20c-11.046 0-20 8.954-20 20s8.954 20 20 20h423.557l-70.162 69.824c-7.829 7.792-7.859 20.455-.067 28.284 7.793 7.831 20.457 7.858 28.285.068l104.504-104 .018-.019c7.833-7.818 7.808-20.522-.001-28.314z"
-                            fill="#000000"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </section>
+        </section>
 
     <!-- ============ MEET OUR SUPER SNIFFERS ============ -->
     <section class="breeds-section">
@@ -591,7 +484,7 @@ $remainingText = '₹' . inr_format($remaining);
 
         <div class="collective-card">
             <div class="collective-stats">
-                <div class="stat-pill stat-pill--cream">
+                <div class="stat-pill stat-pill--cream is-active">
                     <strong>120+</strong>
                     <span>Canine Squads Trained</span>
                 </div>
@@ -646,7 +539,7 @@ $remainingText = '₹' . inr_format($remaining);
             <h2>Frequently Asked Questions</h2>
 
             <div class="faq-list" id="faqList">
-                <div class="faq-item is-open">
+                <div class="faq-item">
                     <button class="faq-trigger">
                         Who trains the super sniffers and their handlers?
                         <span class="faq-chevron" aria-hidden="true">
@@ -671,7 +564,7 @@ $remainingText = '₹' . inr_format($remaining);
                     </div>
                 </div>
 
-                <div class="faq-item is-open">
+                <div class="faq-item">
                     <button class="faq-trigger">
                         Where do super sniffers come from?
                         <span class="faq-chevron" aria-hidden="true">
@@ -690,7 +583,7 @@ $remainingText = '₹' . inr_format($remaining);
                     </div>
                 </div>
 
-                <div class="faq-item is-open">
+                <div class="faq-item">
                     <button class="faq-trigger">
                         Why are the dogs trained when they are so young?
                         <span class="faq-chevron" aria-hidden="true">
@@ -710,7 +603,7 @@ $remainingText = '₹' . inr_format($remaining);
                     </div>
                 </div>
 
-                <div class="faq-item is-open">
+                <div class="faq-item">
                     <button class="faq-trigger">
                         Who looks after the dogs when they retire?
                         <span class="faq-chevron" aria-hidden="true">
@@ -731,7 +624,7 @@ $remainingText = '₹' . inr_format($remaining);
                     </div>
                 </div>
 
-                <div class="faq-item is-open">
+                <div class="faq-item">
                     <button class="faq-trigger">
                         Are the dogs safe when working in forests?
                         <span class="faq-chevron" aria-hidden="true">
@@ -751,7 +644,7 @@ $remainingText = '₹' . inr_format($remaining);
                     </div>
                 </div>
 
-                <div class="faq-item is-open">
+                <div class="faq-item">
                     <button class="faq-trigger">
                         Why don't you work with stray dogs?
                         <span class="faq-chevron" aria-hidden="true">
@@ -774,7 +667,7 @@ $remainingText = '₹' . inr_format($remaining);
                     </div>
                 </div>
 
-                <div class="faq-item is-open">
+                <div class="faq-item">
                     <button class="faq-trigger">
                         Is this India's only wildlife sniffer dog training programme?
                         <span class="faq-chevron" aria-hidden="true">
@@ -815,6 +708,21 @@ $remainingText = '₹' . inr_format($remaining);
     <?php include 'includes/footer.php'; ?>
 
     <!-- ============ DONATE MODAL ============ -->
+    <!-- ============ MATCHING FUND TOOLTIP ============ -->
+    <div class="modal-overlay tooltip-modal" id="tooltipModal">
+        <div class="modal-box">
+            <button class="modal-close" data-close-tooltip aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+            <h4>How the matching fund works</h4>
+            <p>A dedicated <strong>WWF-India matching fund</strong> has been set aside for this campaign.
+                Every eligible donation will be matched, <strong>up to ₹25,00,000</strong>, until the
+                available matching funds are fully allocated.</p>
+        </div>
+    </div>
+
     <div class="modal-overlay donate-modal" id="donateModal">
         <div class="modal-box">
 
