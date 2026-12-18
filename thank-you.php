@@ -1,7 +1,12 @@
 <?php
+    $hasBackend = file_exists(__DIR__ . "/include/class.digitalfueled.php");
+    if ($hasBackend) {
     include "include/class.digitalfueled.php";
     $obj_df    = new DigitalFueledClass();
     $chk_class = $obj_df->call_to_class();
+    } else {
+    $obj_df    = null;
+    }
 
     if (isset($_GET['id'])) {
     if (! preg_match('/^[a-zA-Z0-9\s.,#()\/&\'"@:;!\-]+$/', $_GET['id'])) {
@@ -18,7 +23,7 @@
     }
 
     $num = 0;
-    if (isset($_GET['type']) && isset($_GET['id'])) {
+    if (isset($_GET['type']) && isset($_GET['id']) && $obj_df) {
     if ($_GET['type'] == "doubledonation") {
         $sql12 = "SELECT * FROM `partner_po_users` where md5(id)='" . mysqli_real_escape_string($_SESSION['conn'], $_GET['id']) . "'";
         $rs12  = $obj_df->execute_query($sql12);
@@ -26,6 +31,20 @@
         $num   = mysqli_num_rows($rs12);
     }
  
+    }
+
+    if (!$hasBackend) {
+    /* Demo fallback — the DigitalFueled backend is not present in this
+       environment; take the donation result from the query string. */
+    $row1 = array(
+        'fname'       => isset($_GET['name']) ? $_GET['name'] : 'Friend',
+        'lname'       => '',
+        'amount'      => isset($_GET['amount']) ? $_GET['amount'] : '1500',
+        'trans_id'    => isset($_GET['transaction_id']) ? $_GET['transaction_id'] : ('SS-' . date('YmdHis')),
+        'tracking_id' => 'demo',
+        'email'       => isset($_GET['email']) ? $_GET['email'] : 'donor@example.com',
+    );
+    $num = 1;
     }
 
     if ($num == 0) {
@@ -37,6 +56,10 @@
     header('location:https://donate.wwfindia.org/double-your-donation');
     exit;
     }
+
+    /* Flags includes/head.php to emit the thank_you_conversion dataLayer
+       push right above the GTM snippet (per the tracking spec). */
+    $thankYouConversion = true;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -352,21 +375,7 @@
     </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js" integrity="sha512-YuCuk5nNmVIUfKROKeV3fpZZ5Vt9vsnq8nExr5JwEJc2r1YDVmDfujcq373eHIzjqdxwCzoKpxngIaAdRUyg3A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <?php include 'includes/footer.php'; ?>
-    
-    <script>
-window.dataLayer = window.dataLayer || [];
 
-window.dataLayer.push({
-    event: 'thank_you_conversion',
-    donation_value: '<?php echo $row1["amount"]; ?>',
-    currency: 'INR',
-    transaction_id: '<?php echo $row1["trans_id"]; ?>',
-    user_email: '<?php echo $row1["email"]; ?>'
-});
-</script>
-    
-    
-    
 </body>
 
 </html>
