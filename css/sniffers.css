@@ -31,7 +31,7 @@
    ================================================================== */
 .sniffer-hero {
   position: relative;
-  background: url("../images/hero-dog.jpg") left center / cover no-repeat;
+  background: url("../images/hero-banner.jpg") 25% center / cover no-repeat;
   color: var(--white);
   overflow: hidden;
   padding: clamp(40px, 6vw, 72px) clamp(18px, 4vw, 56px) clamp(48px, 7vw, 84px);
@@ -552,6 +552,10 @@
     visibility 0s linear 0.35s;
   box-shadow: 0 -10px 30px -14px rgba(0, 0, 0, 0.4);
 }
+/* keep the bar above the iPhone home indicator */
+.sticky-strip {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
 .sticky-strip.is-visible {
   transform: translateY(0);
   opacity: 1;
@@ -607,16 +611,8 @@
 .sticky-strip .progress-labels span {
   white-space: nowrap;
 }
-/* fixed bottom strip is mobile-only — not needed on desktop;
-   the "?" is also desktop-only-hidden (it breaks the strip line there) */
-@media (min-width: 641px) {
-  .sticky-strip {
-    display: none;
-  }
-  .match-strip .info-trigger {
-    display: none;
-  }
-}
+/* desktop and mobile keep the same elements: the fixed bottom strip and the
+   "?" match-fund trigger are shown at every breakpoint (rev-5 request) */
 
 /* ==================================================================
    FAQ
@@ -722,9 +718,15 @@
 /* ==================================================================
    RESPONSIVE
    ================================================================== */
+/* image-41 placement: copy block sits ~24% from the left edge on desktop */
+@media (min-width: 901px) {
+  .sniffer-hero__inner {
+    padding-left: 20vw;
+  }
+}
 @media (max-width: 900px) {
   .sniffer-hero {
-    background-position: 72% center;
+    background-position: 38% center;
     min-height: 0;
   }
   .sniffer-hero::before {
